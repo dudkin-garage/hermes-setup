@@ -93,21 +93,25 @@ docker compose down
 
 ## Ports
 
-Hermes uses two primary ports in Docker:
+Hermes publishes these ports in Docker:
 
 - `8642`: gateway OpenAI-compatible API server and health endpoint
 - `9119`: web dashboard
+- `3978`: Microsoft Teams Bot Framework webhook
 
-Both are published by Compose with configurable host ports:
+They are published by Compose with configurable host ports:
 
 ```sh
-HERMES_API_BIND_HOST=127.0.0.1
+HERMES_API_BIND_HOST=0.0.0.0
 HERMES_API_HOST_PORT=8642
-HERMES_DASHBOARD_BIND_HOST=127.0.0.1
+HERMES_DASHBOARD_BIND_HOST=0.0.0.0
 HERMES_DASHBOARD_HOST_PORT=9119
+HERMES_TEAMS_BIND_HOST=0.0.0.0
+HERMES_TEAMS_HOST_PORT=3978
+TEAMS_PORT=3978
 ```
 
-The API bind host is loopback-only by default. Use `make tunnel-api` from your local machine to reach the VPS-local API port over SSH instead of exposing it publicly.
+The bind hosts default to `0.0.0.0`, so host firewall rules decide which ports are publicly reachable. Use `127.0.0.1` for any bind host that should remain host-local.
 
 The example environment enables the API server so it can accept requests through the SSH tunnel:
 
@@ -173,6 +177,8 @@ https://hermes-h2.dudkin-garage.com -> http://hermes:9119
 
 No public `80`, `443`, or `9119` inbound ports are required on the VPS for the dashboard when using Cloudflare Tunnel.
 
+For Microsoft Teams, configure the Azure Bot Service messaging endpoint to the public VPS URL and Teams host port, for example `https://<your-vps-host>:3978/api/messages`.
+
 Create the OIDC application in Cloudflare Access:
 
 1. Open **Cloudflare Zero Trust**.
@@ -230,6 +236,8 @@ Local API URL:
 ```sh
 http://127.0.0.1:18642
 ```
+
+`make tunnel-api` binds the local forwarded port to `0.0.0.0` by default. Set `HERMES_TUNNEL_LOCAL_HOST=127.0.0.1` to keep the local tunnel private to the machine running SSH.
 
 ## Interactive CLI
 
