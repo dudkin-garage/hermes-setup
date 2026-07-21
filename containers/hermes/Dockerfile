@@ -3,6 +3,8 @@
 ARG HERMES_IMAGE=nousresearch/hermes-agent:latest
 FROM ${HERMES_IMAGE}
 
+COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /usr/local/bin/
+
 USER root
 
 ENV DEBIAN_FRONTEND=noninteractive \
@@ -38,5 +40,16 @@ RUN set -eux; \
     pipx install --pip-args='--no-cache-dir' openai-whisper; \
     install -d -m 0775 /workspace/obsidian-vaults; \
     rm -rf /var/lib/apt/lists/* /tmp/1password.asc
+
+WORKDIR /opt/hermes
+
+RUN set -eux; \
+    uv sync --extra teams --inexact; \
+    uv pip install --python .venv/bin/python \
+      aiohttp \
+      botbuilder-core \
+      botbuilder-integration-aiohttp \
+      botframework-connector; \
+    .venv/bin/python -c "import aiohttp, botbuilder.core, botbuilder.integration.aiohttp, botframework.connector"
 
 WORKDIR /workspace
