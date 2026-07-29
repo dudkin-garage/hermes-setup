@@ -50,6 +50,8 @@ RUN set -eux; \
       botbuilder-core \
       botbuilder-integration-aiohttp \
       botframework-connector; \
-    .venv/bin/python -c "import aiohttp, botbuilder.core, botbuilder.integration.aiohttp, botframework.connector"
+    .venv/bin/python -c "import aiohttp, botbuilder.core, botbuilder.integration.aiohttp, botframework.connector"; \
+    .venv/bin/python -c "from hermes_cli._early_recovery import _probe_broken_packages; broken = _probe_broken_packages(); assert not broken, f'broken recovery imports: {broken}'"; \
+    rm -f .lazy-refresh-incomplete
 
 WORKDIR /workspace
