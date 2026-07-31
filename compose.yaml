@@ -8,7 +8,6 @@ services:
         HERMES_IMAGE: ${HERMES_IMAGE:-nousresearch/hermes-agent:latest}
     image: ${HERMES_SETUP_IMAGE:-dudkin-garage/hermes-setup:local}
     restart: unless-stopped
-    command: ${HERMES_COMMAND:-gateway run}
     shm_size: 1g
     ports:
       - "${HERMES_API_BIND_HOST:-0.0.0.0}:${HERMES_API_HOST_PORT:-8642}:${API_SERVER_PORT:-8642}"
