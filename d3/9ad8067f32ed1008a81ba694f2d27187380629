@@ -1,0 +1,25 @@
+.env.example
+  s_a9defa04a2eb7d::t_e590b61bc5239d 2
+compose.yaml
+  s_a9defa04a2eb7d::t_e590b61bc5239d 8
+docs/hermes-docker.md
+  s_a9defa04a2eb7d::t_e590b61bc5239d 17,22
+containers/hermes/Dockerfile
+  s_a9defa04a2eb7d::t_e590b61bc5239d 3,45
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.20",
+  "base_commit_sha": "d39ad8067f32ed1008a81ba694f2d27187380629",
+  "prompts": {},
+  "sessions": {
+    "s_a9defa04a2eb7d": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "019fca8a-021a-7321-be97-c769cee21de7",
+        "model": "gpt-5.6-sol"
+      },
+      "human_author": "Maksym Dudkin <lugamax@gmail.com>"
+    }
+  }
+}
