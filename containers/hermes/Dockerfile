@@ -1,9 +1,7 @@
 # syntax=docker/dockerfile:1.7
 
-ARG HERMES_IMAGE=nousresearch/hermes-agent:latest
+ARG HERMES_IMAGE=nousresearch/hermes-agent:v2026.8.3
 FROM ${HERMES_IMAGE}
-
-COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /usr/local/bin/
 
 USER root
 
@@ -44,13 +42,8 @@ RUN set -eux; \
 WORKDIR /opt/hermes
 
 RUN set -eux; \
-    uv sync --extra teams --inexact; \
-    uv pip install --python .venv/bin/python \
-      aiohttp \
-      botbuilder-core \
-      botbuilder-integration-aiohttp \
-      botframework-connector; \
-    .venv/bin/python -c "import aiohttp, botbuilder.core, botbuilder.integration.aiohttp, botframework.connector"; \
+    uv sync --frozen --extra teams --inexact; \
+    .venv/bin/python -c "import aiohttp, microsoft_teams"; \
     .venv/bin/python -c "from hermes_cli._early_recovery import _probe_broken_packages; broken = _probe_broken_packages(); assert not broken, f'broken recovery imports: {broken}'"; \
     rm -f .lazy-refresh-incomplete
 

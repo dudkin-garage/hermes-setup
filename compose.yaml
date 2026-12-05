@@ -5,7 +5,7 @@ services:
       context: .
       dockerfile: containers/hermes/Dockerfile
       args:
-        HERMES_IMAGE: ${HERMES_IMAGE:-nousresearch/hermes-agent:latest}
+        HERMES_IMAGE: ${HERMES_IMAGE:-nousresearch/hermes-agent:v2026.8.3}
     image: ${HERMES_SETUP_IMAGE:-dudkin-garage/hermes-setup:local}
     restart: unless-stopped
     shm_size: 1g

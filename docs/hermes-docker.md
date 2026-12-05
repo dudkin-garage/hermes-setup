@@ -14,12 +14,12 @@ https://hermes-agent.nousresearch.com/docs/user-guide/docker
 - Obsidian CLI (`obsidian`)
 - Whisper (`openai-whisper`)
 
-The base image defaults to `nousresearch/hermes-agent:latest` and can be changed with `HERMES_IMAGE` in `.env`.
+The base image defaults to the Hermes v0.20.0 release, `nousresearch/hermes-agent:v2026.8.3`, and can be changed with `HERMES_IMAGE` in `.env`.
 
 ## Prerequisites
 
 - Docker with Docker Compose v2
-- Access to `nousresearch/hermes-agent:latest`
+- Access to `nousresearch/hermes-agent:v2026.8.3`
 - Optional: 1Password account or service account token if you need `op` inside the container
 
 ## Persistent Data
